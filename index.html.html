@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>최헌우 | Profile & Portfolio</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        tactical: {
+                            900: '#0B131F',
+                            800: '#121E31',
+                            700: '#1C2C46',
+                            600: '#2A3F61',
+                            accent: '#38BDF8', // Vivid cyan/blue accent
+                            gold: '#F59E0B',   // Military gold accent
+                            emerald: '#10B981' // Vitality/Safety emerald
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts (Noto Sans KR) -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Noto Sans KR', 'Pretendard', sans-serif;
+            background-color: #0B131F;
+            color: #F3F4F6;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism utility */
+        .glass-card {
+            background: rgba(18, 30, 49, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card-hover:hover {
+            transform: translateY(-4px);
+            background: rgba(28, 44, 70, 0.85);
+            border-color: rgba(56, 189, 248, 0.3);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 0 15px rgba(56, 189, 248, 0.15);
+        }
+
+        /* Tactical badge pulse */
+        .badge-glow {
+            box-shadow: 0 0 10px rgba(245, 158, 11, 0.3);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B131F;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1C2C46;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #38BDF8;
+        }
+
+        /* Tactical subtle grid background */
+        .bg-grid-pattern {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+    </style>
+</head>
+<body class="bg-grid-pattern antialiased text-gray-200">
+
+    <!-- Sticky Navigation Bar -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass-card bg-tactical-900/90 border-b border-gray-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo / Brand -->
+                <a href="#hero" class="flex items-center gap-2 font-black text-xl tracking-wider text-white hover:text-tactical-accent transition-colors">
+                    <span class="w-8 h-8 rounded-lg bg-gradient-to-tr from-tactical-gold to-yellow-500 flex items-center justify-center text-tactical-900 font-black text-sm shadow-md">
+                        <i class="fa-solid font-bold fa-shield-halved"></i>
+                    </span>
+                    <span>CHOI HEON WOO</span>
+                </a>
+
+                <!-- Desktop Nav Items -->
+                <div class="hidden md:flex items-center space-x-6 text-sm font-medium">
+                    <a href="#about" class="text-gray-300 hover:text-tactical-accent transition">자기소개</a>
+                    <a href="#education" class="text-gray-300 hover:text-tactical-accent transition">학력 및 이력</a>
+                    <a href="#activities" class="text-gray-300 hover:text-tactical-accent transition">주요 활동</a>
+                    <a href="#certs" class="text-gray-300 hover:text-tactical-accent transition">자격 및 수상</a>
+                    <a href="#skills" class="text-gray-300 hover:text-tactical-accent transition">역량 및 도구</a>
+                    <a href="#contact" class="px-4 py-2 rounded-full bg-tactical-accent/10 border border-tactical-accent/40 text-tactical-accent hover:bg-tactical-accent hover:text-tactical-900 font-semibold transition-all shadow-sm">
+                        연락처
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" type="button" class="text-gray-300 hover:text-white focus:outline-none p-2">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden glass-card border-b border-gray-800 px-4 pt-2 pb-4 space-y-2 text-sm font-medium">
+            <a href="#about" class="block py-2 text-gray-300 hover:text-tactical-accent mobile-nav-link">자기소개</a>
+            <a href="#education" class="block py-2 text-gray-300 hover:text-tactical-accent mobile-nav-link">학력 및 이력</a>
+            <a href="#activities" class="block py-2 text-gray-300 hover:text-tactical-accent mobile-nav-link">주요 활동</a>
+            <a href="#certs" class="block py-2 text-gray-300 hover:text-tactical-accent mobile-nav-link">자격 및 수상</a>
+            <a href="#skills" class="block py-2 text-gray-300 hover:text-tactical-accent mobile-nav-link">역량 및 도구</a>
+            <a href="#contact" class="block py-2 text-tactical-accent font-semibold mobile-nav-link">연락처</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="min-h-screen pt-24 pb-16 flex items-center justify-center relative overflow-hidden">
+        <!-- Ambient Glow Effects -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-tactical-accent/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 right-10 w-80 h-80 bg-tactical-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                
+                <!-- Left Column: Profile Card & Quick Info -->
+                <div class="md:col-span-5 flex flex-col items-center text-center">
+                    <div class="relative group">
+                        <!-- Outer Glow Ring -->
+                        <div class="absolute -inset-1 bg-gradient-to-r from-tactical-gold via-tactical-accent to-tactical-emerald rounded-3xl blur opacity-40 group-hover:opacity-75 transition duration-500"></div>
+                        
+                        <!-- Profile Image Box -->
+                        <div class="relative w-56 h-64 sm:w-64 sm:h-72 rounded-2xl overflow-hidden glass-card border-2 border-gray-700/60 shadow-2xl flex flex-col items-center justify-center bg-tactical-800">
+                            <!-- Tactical Placeholder Graphic or Avatar -->
+                            <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-tactical-700/50 to-tactical-900/90">
+                                <div class="w-24 h-24 rounded-full bg-tactical-600/50 border-2 border-tactical-accent flex items-center justify-center mb-4 text-tactical-accent shadow-lg">
+                                    <i class="fa-solid fa-user-shield text-4xl"></i>
+                                </div>
+                                <span class="font-bold text-lg text-white">최헌우</span>
+                                <span class="text-xs text-tactical-accent font-mono mt-1">SERKYEONG UNIV.</span>
+                                <span class="text-xs text-gray-400 mt-0.5">군사학과 / 스포츠앤테크놀로지</span>
+                            </div>
+                            <div class="absolute bottom-0 inset-x-0 bg-tactical-900/80 backdrop-blur-sm py-1.5 text-[11px] text-center text-gray-300 font-mono tracking-wider border-t border-gray-800">
+                                CLASS OF '24 • 2ND YEAR
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Status Badges -->
+                    <div class="mt-6 flex flex-wrap gap-2 justify-center max-w-xs">
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-tactical-gold/15 text-tactical-gold border border-tactical-gold/30 flex items-center gap-1.5 badge-glow">
+                            <i class="fa-solid fa-award"></i> 태권도 4단 / 유도 2단
+                        </span>
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-tactical-emerald/15 text-tactical-emerald border border-tactical-emerald/30 flex items-center gap-1.5">
+                            <i class="fa-solid fa-life-ring"></i> 수상안전요원 (라이프가드)
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Right Column: Hero Intro text -->
+                <div class="md:col-span-7 text-center md:text-left">
+                    <div class="inline-flex items-center gap-2 px-3 me.5 py-1.5 rounded-full bg-tactical-700/60 border border-gray-700 text-xs text-tactical-accent font-medium mb-4">
+                        <span class="w-2 h-2 rounded-full bg-tactical-accent animate-ping"></span>
+                        육군 장교 (특전·특공) & 스포츠 전문가 지망
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-tight mb-4">
+                        강인한 체력과 리더십,<br/>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-tactical-accent via-sky-300 to-tactical-gold">
+                            목표를 향해 나아가는
+                        </span> 도전의 삶
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-gray-300 leading-relaxed mb-6 font-light">
+                        "저는 군대와 스포츠를 사랑하고, 강인한 신체와 성실한 태도로 모든 과업에 진심을 다하는 대학생 최헌우입니다."
+                    </p>
+
+                    <!-- Key Highlights Grid -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-8">
+                        <div class="glass-card p-3 rounded-xl border border-gray-800 text-center md:text-left">
+                            <div class="text-xs text-gray-400 font-medium">소속 전공</div>
+                            <div class="text-sm font-bold text-white mt-0.5">군사학과</div>
+                            <div class="text-[11px] text-tactical-accent">복수: 스포츠앤테크놀로지</div>
+                        </div>
+                        <div class="glass-card p-3 rounded-xl border border-gray-800 text-center md:text-left">
+                            <div class="text-xs text-gray-400 font-medium">희망 진로</div>
+                            <div class="text-sm font-bold text-white mt-0.5">육군 장교</div>
+                            <div class="text-[11px] text-tactical-gold">보병 (특전·특공)</div>
+                        </div>
+                        <div class="glass-card p-3 rounded-xl border border-gray-800 col-span-2 sm:col-span-1 text-center md:text-left">
+                            <div class="text-xs text-gray-400 font-medium">핵심 강점</div>
+                            <div class="text-sm font-bold text-white mt-0.5">체력 & 위기 대응</div>
+                            <div class="text-[11px] text-tactical-emerald">CPR / 구조법 숙지</div>
+                        </div>
+                    </div>
+
+                    <!-- Call to Action Buttons -->
+                    <div class="flex flex-wrap items-center justify-center md:justify-start gap-4">
+                        <a href="#contact" class="px-6 py-3 rounded-xl bg-gradient-to-r from-tactical-accent to-blue-600 text-tactical-900 font-bold hover:shadow-lg hover:shadow-tactical-accent/25 transition-all transform hover:-translate-y-0.5 flex items-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i> 연락하기
+                        </a>
+                        <a href="#about" class="px-6 py-3 rounded-xl glass-card border border-gray-700 text-gray-200 font-semibold hover:bg-tactical-700/50 hover:text-white transition flex items-center gap-2">
+                            <i class="fa-solid fa-user"></i> 상세 프로필 보기
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 relative bg-tactical-900/50 border-t border-gray-800/80">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <h2 class="text-xs font-extrabold tracking-widest text-tactical-accent uppercase mb-2">ABOUT ME</h2>
+                <p class="text-3xl font-bold text-white">자기소개 & 목표</p>
+                <div class="w-12 h-1 bg-tactical-accent mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <!-- About Card Container -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Bio & Vision Box -->
+                <div class="md:col-span-2 glass-card rounded-2xl p-6 sm:p-8 border border-gray-800 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-bullseye text-tactical-gold"></i>
+                            육군 장교 및 안전·스포츠 전문가의 꿈
+                        </h3>
+                        <p class="text-gray-300 leading-relaxed mb-4 text-sm sm:text-base">
+                            저는 대한민국 육군 장교(보병: 특전·특공)를 꿈꾸며 서경대학교 군사학과에서 차근차근 역량을 쌓아가고 있는 대학교 2학년 학생입니다. 강인한 신체적 체력과 끈기, 책임감을 바탕으로 어떠한 환경에서도 임무를 완전 완수하는 것을 목표로 하고 있습니다.
+                        </p>
+                        <p class="text-gray-300 leading-relaxed text-sm sm:text-base">
+                            더불어 **경찰특공대**, **소방구조대**와 같은 공공안전 현장 직무와 **스포츠 관련 분야 지도자 및 에이전트**로서의 성장에 깊은 관심과 열정을 가지고 폭넓게 학업과 실무 경험을 이어가고 있습니다.
+                        </p>
+                    </div>
+
+                    <!-- Interests Badges -->
+                    <div class="mt-6 pt-6 border-t border-gray-800">
+                        <span class="text-xs font-semibold text-gray-400 block mb-3">관심 분야</span>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-lg bg-tactical-800 border border-gray-700 text-xs font-medium text-gray-200">
+                                <i class="fa-solid fa-person-military-rifle text-tactical-gold me-1"></i> 군 특수부대 (특전·특공)
+                            </span>
+                            <span class="px-3 py-1.5 rounded-lg bg-tactical-800 border border-gray-700 text-xs font-medium text-gray-200">
+                                <i class="fa-solid fa-shield-cat text-blue-400 me-1"></i> 경찰특공대 / 소방구조대
+                            </span>
+                            <span class="px-3 py-1.5 rounded-lg bg-tactical-800 border border-gray-700 text-xs font-medium text-gray-200">
+                                <i class="fa-solid fa-dumbbell text-tactical-emerald me-1"></i> 스포츠 지도 & 에이전시
+                            </span>
+                            <span class="px-3 py-1.5 rounded-lg bg-tactical-800 border border-gray-700 text-xs font-medium text-gray-200">
+                                <i class="fa-solid fa-person-swimming text-cyan-400 me-1"></i> 수상 구조 & 안전 관리
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Core Strengths Sidebar -->
+                <div class="glass-card rounded-2xl p-6 border border-gray-800 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-star text-tactical-gold"></i>
+                            핵심 강점 (Core Strengths)
+                        </h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-tactical-gold/20 text-tactical-gold flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-heart-pulse text-sm"></i>
+                                </div>
+                                <div>
+                                    <span class="font-bold text-white text-sm block">강인한 체력</span>
+                                    <span class="text-xs text-gray-400">무도 단증 및 다수 종목 스포츠 클럽 활동으로 단련된 고강도 체력</span>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-tactical-accent/20 text-tactical-accent flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-bolt text-sm"></i>
+                                </div>
+                                <div>
+                                    <span class="font-bold text-white text-sm block">자신감 & 성실함</span>
+                                    <span class="text-xs text-gray-400">학업, 학생회 활동, 안전요원 직무를 성실히 해내는 강한 주도성</span>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-tactical-emerald/20 text-tactical-emerald flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-list-check text-sm"></i>
+                                </div>
+                                <div>
+                                    <span class="font-bold text-white text-sm block">위기 대응 & 일 처리 능력</span>
+                                    <span class="text-xs text-gray-400">라이프가드 및 경호 현장에서 검증된 신속한 대처 및 판단력</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Career Targets -->
+                    <div class="mt-6 pt-4 border-t border-gray-800">
+                        <div class="text-xs text-gray-400 font-medium mb-1">희망 진로 · 직무</div>
+                        <div class="text-xs font-semibold text-tactical-accent">
+                            • 육군 장교 (특전·특공) / 수상구조사<br/>
+                            • 스포츠 지도자 및 에이전트
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education & Experience Section -->
+    <section id="education" class="py-20 relative">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <h2 class="text-xs font-extrabold tracking-widest text-tactical-accent uppercase mb-2">TIMELINE</h2>
+                <p class="text-3xl font-bold text-white">학력 및 주요 이력</p>
+                <div class="w-12 h-1 bg-tactical-accent mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <!-- Timeline Structure -->
+            <div class="relative border-l-2 border-gray-800 pl-6 md:pl-8 ml-2 sm:ml-4 space-y-10">
+                
+                <!-- Timeline Item 1 -->
+                <div class="relative group">
+                    <div class="absolute -left-[31px] md:-left-[39px] top-1.5 w-5 h-5 rounded-full bg-tactical-gold border-4 border-tactical-900 shadow-md"></div>
+                    <div class="glass-card glass-card-hover p-6 rounded-2xl border border-gray-800">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="px-2.5 py-0.5 rounded text-xs font-bold bg-tactical-gold/20 text-tactical-gold border border-tactical-gold/30">
+                                재학 중 (2학년)
+                            </span>
+                            <span class="text-xs font-mono text-gray-400">2023 - Present</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">서경대학교 (Seokyeong Univ.)</h3>
+                        <p class="text-sm text-tactical-accent font-medium mt-0.5">
+                            주전공: 군사학과 / 복수전공: 스포츠앤테크놀로지학과
+                        </p>
+                        <p class="text-xs text-gray-300 mt-2 leading-relaxed">
+                            군사학 이론 및 특수작전 기반 지식 이수. 스포츠앤테크놀로지학과 복수전공을 통해 체육 과학 및 스포츠 지도 역량 배양.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 2 -->
+                <div class="relative group">
+                    <div class="absolute -left-[31px] md:-left-[39px] top-1.5 w-5 h-5 rounded-full bg-tactical-accent border-4 border-tactical-900 shadow-md"></div>
+                    <div class="glass-card glass-card-hover p-6 rounded-2xl border border-gray-800">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="px-2.5 py-0.5 rounded text-xs font-bold bg-tactical-accent/20 text-tactical-accent border border-tactical-accent/30">
+                                학생회 활동
+                            </span>
+                            <span class="text-xs font-mono text-gray-400">서경대학교</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">제18대 '화랑' 군사학과 학생회</h3>
+                        <p class="text-sm text-gray-300 font-medium mt-0.5">학생회 부원 / 행사 기획 및 학과 안전 통제</p>
+                        <p class="text-xs text-gray-400 mt-2">
+                            학과 주요 체육대회 및 통제 행사 기획 보조, 구성원 간의 단합 도모 및 리더십 경험 축적.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 3 -->
+                <div class="relative group">
+                    <div class="absolute -left-[31px] md:-left-[39px] top-1.5 w-5 h-5 rounded-full bg-tactical-emerald border-4 border-tactical-900 shadow-md"></div>
+                    <div class="glass-card glass-card-hover p-6 rounded-2xl border border-gray-800">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="px-2.5 py-0.5 rounded text-xs font-bold bg-tactical-emerald/20 text-tactical-emerald border border-tactical-emerald/30">
+                                알바 & 현장 실습
+                            </span>
+                            <span class="text-xs font-mono text-gray-400">수상안전 & 보안</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">워터파크 라이프가드 & 경호·보안 근무</h3>
+                        <p class="text-sm text-emerald-400 font-medium mt-0.5">수상안전요원 (Lifeguard) / 보안요원</p>
+                        <ul class="text-xs text-gray-300 mt-2 space-y-1 list-disc list-inside">
+                            <li>워터파크 이용객 안전 확보, 스캐닝(Scanning), 놀이기구 운영 통제</li>
+                            <li>응급 상황 발생 시 CPR(심폐소생술), 구조호흡, 실전 수상 구조 수행</li>
+                            <li>각종 대형 행사 경호 및 보안 관제 활동</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 4 -->
+                <div class="relative group">
+                    <div class="absolute -left-[31px] md:-left-[39px] top-1.5 w-5 h-5 rounded-full bg-gray-600 border-4 border-tactical-900 shadow-md"></div>
+                    <div class="glass-card glass-card-hover p-6 rounded-2xl border border-gray-800">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="px-2.5 py-0.5 rounded text-xs font-bold bg-gray-700 text-gray-300">
+                                고등학교 졸업
+                            </span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">체육중점특성화교육과정 고등학교</h3>
+                        <p class="text-xs text-gray-400 mt-1">
+                            체육 특성화 과정을 수료하며 기본 체육 이론, 스포츠 클럽 경기, 무도 기초 연마.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Activities & Sports Section -->
+    <section id="activities" class="py-20 bg-tactical-900/50 border-t border-gray-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-xs font-extrabold tracking-widest text-tactical-accent uppercase mb-2">ACTIVITIES & EXPERIENCE</h2>
+                <p class="text-3xl font-bold text-white">주요 활동 및 스포츠 경험</p>
+                <div class="w-12 h-1 bg-tactical-accent mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <!-- Activity Details Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+                <!-- Activity 1 -->
+                <div class="glass-card rounded-2xl p-6 border border-gray-800 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-tactical-accent/20 text-tactical-accent">
+                                경기 주장 (Captain)
+                            </span>
+                            <i class="fa-solid fa-trophy text-tactical-gold text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">전국학교스포츠클럽대회</h3>
+                        <p class="text-xs text-gray-400 mb-4">종목: 플로어볼, 킨볼, 육상, 연신야구, 배구 등</p>
+                        <p class="text-sm text-gray-300 leading-relaxed mb-4">
+                            다양한 구기 및 육상 종목 대회에서 주장 역할을 맡아 팀원들의 협응을 이끌어내고 뛰어난 경기력과 스포츠맨십을 발휘했습니다.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-gray-800 text-xs text-gray-400">
+                        <strong class="text-tactical-accent">배운 점:</strong> 팀 리더십, 소통 능력, 경기 중 위기 상황 대처 능력
+                    </div>
+                </div>
+
+                <!-- Activity 2 -->
+                <div class="glass-card rounded-2xl p-6 border border-gray-800 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-tactical-emerald/20 text-tactical-emerald">
+                                수상안전요원
+                            </span>
+                            <i class="fa-solid fa-life-ring text-cyan-400 text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">워터파크 라이프가드 근무</h3>
+                        <p class="text-xs text-gray-400 mb-4">역할: 수영장/워터파크 안전요원 및 기구 운영</p>
+                        <p class="text-sm text-gray-300 leading-relaxed mb-4">
+                            이용객들의 안전을 확보하기 위한 상시 스캐닝(Scanning)과 응급 환자 발생 시 CPR(심폐소생술) 및 구조호흡 실전 적용 능력을 숙달했습니다.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-gray-800 text-xs text-gray-400">
+                        <strong class="text-tactical-emerald">배운 점:</strong> 생명 존중, 심폐소생술(CPR), 수상 구조법 및 책임감
+                    </div>
+                </div>
+            </div>
+
+            <!-- Media Gallery (Interactive Placeholders) -->
+            <div class="mt-8">
+                <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-camera-retro text-tactical-accent"></i>
+                    활동 모습 & 영상 갤러리
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                    <!-- Photo 1 -->
+                    <div class="group relative rounded-xl overflow-hidden glass-card border border-gray-800 aspect-video cursor-pointer" onclick="openModal('스포츠 대회 주장 활동', '전국학교스포츠클럽대회 및 다양한 대회에서 주장으로서 솔선수범했습니다.')">
+                        <div class="w-full h-full bg-gradient-to-tr from-tactical-800 to-tactical-600 flex flex-col items-center justify-center p-4 text-center group-hover:scale-105 transition duration-300">
+                            <i class="fa-solid fa-volleyball text-3xl text-tactical-gold mb-2"></i>
+                            <span class="text-xs font-bold text-white">스포츠클럽 대회 현장</span>
+                            <span class="text-[10px] text-gray-400 mt-1">클릭하여 크게 보기</span>
+                        </div>
+                        <div class="absolute inset-0 bg-tactical-900/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-tactical-accent font-semibold text-xs">
+                            <i class="fa-solid fa-magnifying-glass me-1"></i> 상세보기
+                        </div>
+                    </div>
+
+                    <!-- Photo 2 -->
+                    <div class="group relative rounded-xl overflow-hidden glass-card border border-gray-800 aspect-video cursor-pointer" onclick="openModal('수상안전요원 (라이프가드)', '라이프가드 근무 중 스캐닝 및 익수자 구조 훈련 활동입니다.')">
+                        <div class="w-full h-full bg-gradient-to-tr from-cyan-900 to-tactical-700 flex flex-col items-center justify-center p-4 text-center group-hover:scale-105 transition duration-300">
+                            <i class="fa-solid fa-water text-3xl text-cyan-400 mb-2"></i>
+                            <span class="text-xs font-bold text-white">라이프가드 근무 현장</span>
+                            <span class="text-[10px] text-gray-400 mt-1">클릭하여 크게 보기</span>
+                        </div>
+                        <div class="absolute inset-0 bg-tactical-900/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-tactical-accent font-semibold text-xs">
+                            <i class="fa-solid fa-magnifying-glass me-1"></i> 상세보기
+                        </div>
+                    </div>
+
+                    <!-- Video 1 -->
+                    <div class="group relative rounded-xl overflow-hidden glass-card border border-gray-800 aspect-video cursor-pointer" onclick="openModal('무도 & 체력 훈련 영상', '태권도 4단, 유도 2단 수련 및 체력 단련 영상 자료입니다.')">
+                        <div class="w-full h-full bg-gradient-to-tr from-tactical-800 to-red-950 flex flex-col items-center justify-center p-4 text-center group-hover:scale-105 transition duration-300">
+                            <i class="fa-solid fa-circle-play text-3xl text-red-500 mb-2"></i>
+                            <span class="text-xs font-bold text-white">태권도 & 유도 훈련 영상</span>
+                            <span class="text-[10px] text-gray-400 mt-1">클릭하여 재상하기</span>
+                        </div>
+                        <div class="absolute inset-0 bg-tactical-900/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-tactical-accent font-semibold text-xs">
+                            <i class="fa-solid fa-play me-1"></i> 재생하기
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications & Awards Section -->
+    <section id="certs" class="py-20 relative">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-xs font-extrabold tracking-widest text-tactical-accent uppercase mb-2">QUALIFICATIONS</h2>
+                <p class="text-3xl font-bold text-white">자격, 교육 및 수상 경력</p>
+                <div class="w-12 h-1 bg-tactical-accent mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Certifications Card -->
+                <div class="glass-card rounded-2xl p-6 border border-gray-800">
+                    <div class="w-10 h-10 rounded-xl bg-tactical-gold/20 text-tactical-gold flex items-center justify-center text-lg mb-4">
+                        <i class="fa-solid fa-certificate"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3">보유 자격증</h3>
+                    <ul class="space-y-2.5 text-sm">
+                        <li class="flex items-center justify-between text-gray-200 bg-tactical-800/60 p-2.5 rounded-lg border border-gray-800">
+                            <span><i class="fa-solid fa-shield text-tactical-gold me-2"></i> 태권도 4단</span>
+                            <span class="text-xs text-gray-400">공인 4단</span>
+                        </li>
+                        <li class="flex items-center justify-between text-gray-200 bg-tactical-800/60 p-2.5 rounded-lg border border-gray-800">
+                            <span><i class="fa-solid fa-user-ninja text-tactical-gold me-2"></i> 유도 2단</span>
+                            <span class="text-xs text-gray-400">공인 2단</span>
+                        </li>
+                        <li class="flex items-center justify-between text-gray-200 bg-tactical-800/60 p-2.5 rounded-lg border border-gray-800">
+                            <span><i class="fa-solid fa-id-card text-tactical-accent me-2"></i> 운전면허증</span>
+                            <span class="text-xs text-gray-400">1종 보통</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Training & Education Card -->
+                <div class="glass-card rounded-2xl p-6 border border-gray-800">
+                    <div class="w-10 h-10 rounded-xl bg-tactical-emerald/20 text-tactical-emerald flex items-center justify-center text-lg mb-4">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3">교육 및 연수 이수</h3>
+                    <ul class="space-y-2.5 text-sm">
+                        <li class="flex items-center text-gray-200 bg-tactical-800/60 p-2.5 rounded-lg border border-gray-800">
+                            <i class="fa-solid fa-check text-tactical-emerald me-2"></i>
+                            <span>수상안전요원 교육 과정 이수</span>
+                        </li>
+                        <li class="flex items-center text-gray-200 bg-tactical-800/60 p-2.5 rounded-lg border border-gray-800">
+                            <i class="fa-solid fa-check text-tactical-emerald me-2"></i>
+                            <span>태권도 4단 전환 교육 완료</span>
+                        </li>
+                        <li class="flex items-center text-gray-200 bg-tactical-800/60 p-2.5 rounded-lg border border-gray-800">
+                            <i class="fa-solid fa-check text-tactical-emerald me-2"></i>
+                            <span>응급처치 & CPR 전문 이수</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Awards Card -->
+                <div class="glass-card rounded-2xl p-6 border border-gray-800">
+                    <div class="w-10 h-10 rounded-xl bg-yellow-500/20 text-yellow-500 flex items-center justify-center text-lg mb-4">
+                        <i class="fa-solid fa-medal"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3">수상 경력</h3>
+                    <ul class="space-y-2.5 text-sm">
+                        <li class="flex items-start text-gray-200 bg-tactical-800/60 p-2.5 rounded-lg border border-gray-800">
+                            <i class="fa-solid fa-medal text-tactical-gold me-2 mt-0.5"></i>
+                            <div>
+                                <div class="font-semibold text-white">전국/지역 학교스포츠클럽대회</div>
+                                <div class="text-xs text-gray-400">메달 다수 수상 (플로어볼 등)</div>
+                            </div>
+                        </li>
+                        <li class="flex items-start text-gray-200 bg-tactical-800/60 p-2.5 rounded-lg border border-gray-800">
+                            <i class="fa-solid fa-medal text-tactical-gold me-2 mt-0.5"></i>
+                            <div>
+                                <div class="font-semibold text-white">생활체육대회 (유도)</div>
+                                <div class="text-xs text-gray-400">메달 수상</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills & Tools Section -->
+    <section id="skills" class="py-20 bg-tactical-900/50 border-t border-gray-800">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-xs font-extrabold tracking-widest text-tactical-accent uppercase mb-2">SKILLS & CAPABILITIES</h2>
+                <p class="text-3xl font-bold text-white">내가 활용할 수 있는 역량</p>
+                <div class="w-12 h-1 bg-tactical-accent mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Digital & Software Tools -->
+                <div class="glass-card rounded-2xl p-6 border border-gray-800">
+                    <h3 class="text-base font-bold text-white mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-laptop-code text-tactical-accent"></i>
+                        소프트웨어 & AI 도구 활용
+                    </h3>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1">
+                                <span class="text-gray-300">한글(HWP) & 파워포인트(PPT)</span>
+                                <span class="text-tactical-accent">보고서/발표 작성 상급</span>
+                            </div>
+                            <div class="w-full bg-tactical-800 h-2 rounded-full overflow-hidden">
+                                <div class="bg-tactical-accent h-full rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1">
+                                <span class="text-gray-300">생성형 AI (ChatGPT, Gemini)</span>
+                                <span class="text-tactical-accent">프롬프트 및 데이터 조사 활용</span>
+                            </div>
+                            <div class="w-full bg-tactical-800 h-2 rounded-full overflow-hidden">
+                                <div class="bg-tactical-accent h-full rounded-full" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1">
+                                <span class="text-gray-300">미리캔버스 (디자인/카드뉴스)</span>
+                                <span class="text-tactical-accent">홍보 카드뉴스 제작 및 시각화</span>
+                            </div>
+                            <div class="w-full bg-tactical-800 h-2 rounded-full overflow-hidden">
+                                <div class="bg-tactical-accent h-full rounded-full" style="width: 88%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Practical & Sports Capabilities -->
+                <div class="glass-card rounded-2xl p-6 border border-gray-800">
+                    <h3 class="text-base font-bold text-white mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-baseball-bat-ball text-tactical-gold"></i>
+                        스포츠 & 실무 역량
+                    </h3>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="p-3 bg-tactical-800/80 rounded-xl border border-gray-800">
+                            <div class="text-xs font-bold text-tactical-gold mb-1">운동 · 스포츠 지도</div>
+                            <div class="text-[11px] text-gray-400">태권도/유도 기초 지도 및 다양한 구기 종목 코칭</div>
+                        </div>
+                        <div class="p-3 bg-tactical-800/80 rounded-xl border border-gray-800">
+                            <div class="text-xs font-bold text-tactical-gold mb-1">야구 장비 & 용품</div>
+                            <div class="text-[11px] text-gray-400">야구 용품 운용 및 스포츠 장비 관리 능숙</div>
+                        </div>
+                        <div class="p-3 bg-tactical-800/80 rounded-xl border border-gray-800">
+                            <div class="text-xs font-bold text-tactical-gold mb-1">기초 데이터 분석</div>
+                            <div class="text-[11px] text-gray-400">스포츠 피지컬 데이터 및 기록 분석 활용</div>
+                        </div>
+                        <div class="p-3 bg-tactical-800/80 rounded-xl border border-gray-800">
+                            <div class="text-xs font-bold text-tactical-gold mb-1">수상 응급 구조</div>
+                            <div class="text-[11px] text-gray-400">CPR, 구조호흡, 익수자 대처 능력 보유</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-card rounded-3xl p-8 sm:p-12 border border-tactical-accent/30 shadow-2xl relative overflow-hidden text-center">
+                
+                <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-tactical-accent/10 rounded-full blur-2xl"></div>
+                
+                <h2 class="text-2xl sm:text-3xl font-black text-white mb-2">함께 도전하고 성장할 기회를 기다립니다.</h2>
+                <p class="text-gray-300 text-sm sm:text-base max-w-xl mx-auto mb-8">
+                    육군 장교, 안전 및 스포츠 지도 분야 협업이나 문의 사항이 있으시다면 언제든 연락 부탁드립니다.
+                </p>
+
+                <!-- Copy Email Box -->
+                <div class="inline-flex flex-col sm:flex-row items-center justify-center gap-3 bg-tactical-800 p-2.5 rounded-2xl border border-gray-700 max-w-md mx-auto w-full mb-8">
+                    <i class="fa-solid fa-envelope text-tactical-accent text-lg hidden sm:inline ml-2"></i>
+                    <span id="email-text" class="font-mono text-sm sm:text-base font-bold text-white">chw060308@naver.com</span>
+                    <button onclick="copyEmail()" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-tactical-accent text-tactical-900 font-bold text-xs hover:bg-sky-300 transition flex items-center justify-center gap-1.5 shrink-0">
+                        <i class="fa-solid fa-copy"></i>
+                        <span id="copy-btn-text">이메일 복사</span>
+                    </button>
+                </div>
+
+                <!-- Instagram Links -->
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="https://instagram.com/c._.gjsdn" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 text-white font-semibold text-xs sm:text-sm hover:opacity-90 transition flex items-center gap-2 shadow-lg">
+                        <i class="fa-brands fa-instagram text-lg"></i>
+                        Instagram (본계: @c._.gjsdn)
+                    </a>
+                    <a href="https://instagram.com/roka._.woo" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-800 to-tactical-700 border border-emerald-500/40 text-white font-semibold text-xs sm:text-sm hover:opacity-90 transition flex items-center gap-2 shadow-lg">
+                        <i class="fa-solid fa-shield-halved text-emerald-400"></i>
+                        ROKA Instagram (@roka._.woo)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-gray-800/60 text-center text-xs text-gray-400">
+        <div class="max-w-5xl mx-auto px-4">
+            <p>© 2026 최헌우 (Choi Heon-woo). All rights reserved.</p>
+            <p class="mt-1 text-gray-400">서경대학교 군사학과 & 스포츠앤테크놀로지학과</p>
+        </div>
+    </footer>
+
+    <!-- Interactive Image Modal -->
+    <div id="media-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="glass-card max-w-lg w-full rounded-2xl p-6 border border-gray-700 relative text-left">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 id="modal-title" class="text-lg font-bold text-white mb-2"></h3>
+            <p id="modal-desc" class="text-sm text-gray-300 mb-6"></p>
+            <div class="w-full h-48 bg-tactical-800 rounded-xl flex items-center justify-center border border-gray-700 text-gray-400 text-xs">
+                <i class="fa-solid fa-image text-3xl opacity-50 me-2"></i> [상세 가상 자료 프리뷰]
+            </div>
+            <div class="mt-4 text-right">
+                <button onclick="closeModal()" class="px-4 py-2 rounded-lg bg-tactical-700 text-white text-xs font-semibold hover:bg-tactical-600">닫기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Section -->
+    <script>
+        // Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Copy Email Functionality
+        function copyEmail() {
+            const emailText = document.getElementById('email-text').innerText;
+            const copyBtnText = document.getElementById('copy-btn-text');
+
+            // Fallback execCommand for iframe compatibility
+            const tempInput = document.createElement('input');
+            tempInput.value = emailText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            copyBtnText.innerText = '복사 완료!';
+            setTimeout(() => {
+                copyBtnText.innerText = '이메일 복사';
+            }, 2000);
+        }
+
+        // Modal Handlers
+        function openModal(title, desc) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-desc').innerText = desc;
+            document.getElementById('media-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('media-modal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
